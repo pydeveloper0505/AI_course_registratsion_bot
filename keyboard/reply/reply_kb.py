@@ -9,126 +9,98 @@ def share_contact():
     kb = ReplyKeyboardMarkup(
         keyboard=keyboards,
         resize_keyboard=True,
-        input_field_placeholder="Tugmadan foydalaning!"
     )
     return kb
 
 
 def occupation():
-    keyboards = [
-        [
-            KeyboardButton(text="Talaba")
-        ],
-        [
-            KeyboardButton(text="Ishchi")
-        ],
-
-        [
-            KeyboardButton(text="Yo'nalishni o'zgartirmoqchi")
-        ],
-
+    keyboard = [
+        [KeyboardButton(text="🎓 Talabaman (universitet / institut)")],
+        [KeyboardButton(text="🏫 Maktab o‘quvchisiman")],
+        [KeyboardButton(text="💼 Ofis xodimiman")],
+        [KeyboardButton(text="🛠 Ishlab chiqarish / texnik sohada ishlayman")],
+        [KeyboardButton(text="💻 IT sohasida ishlayman")],
+        [KeyboardButton(text="🚀 IT ga kirishni xohlayman (boshlovchi)")],
+        [KeyboardButton(text="🔄 Kasbimni o‘zgartirmoqchiman")],
+        [KeyboardButton(text="🏠 Hozircha ishlamayman")],
+        [KeyboardButton(text="📊 Tadbirkorman / biznes qilaman")],
     ]
-    kb = ReplyKeyboardMarkup(
-        keyboard=keyboards,
+
+    return ReplyKeyboardMarkup(
+        keyboard=keyboard,
         resize_keyboard=True,
-        input_field_placeholder="Tugmadan foydalaning!" )
-    return kb
+        one_time_keyboard=True,
+        input_field_placeholder="O'zingizni javobingizni yozishingiz ham mumkin!"
+    )
 
 def experience_level():
-    keyboards = [
-        [
-            KeyboardButton(text="Hali tajriba yo'q")
-        ],
-        [
-            KeyboardButton(text="Boshlang'ich bilimlar(video ko'rganman, ba'zi texnologiyalar)")
-        ],
-        [
-            KeyboardButton(text="Qisman amaliyot bor")
-        ],
-        [
-            KeyboardButton(text="Tajribali/allaqachon ishlayman")
-        ],[
-            KeyboardButton(text="O'zingiz haqingizda batafsil malumotni yozishingiz ham mumkin")
-        ]
+    keyboard = [
+        [KeyboardButton(text="🟢 0-daraja — Umuman boshlamaganman")],
+        [KeyboardButton(text="🟡 Boshlang‘ich — Video ko‘rganman / nazariy bilim bor")],
+        [KeyboardButton(text="🔵 Junior — Kichik loyihalar qilganman")],
+        [KeyboardButton(text="🟣 O‘rta daraja — Amaliy tajriba bor")],
+        [KeyboardButton(text="🔴 Tajribali — Ishlayman yoki real loyihalarda qatnashganman")],
 
     ]
-    kb = ReplyKeyboardMarkup(
-        keyboard=keyboards,
+
+    return ReplyKeyboardMarkup(
+        keyboard=keyboard,
         resize_keyboard=True,
+        one_time_keyboard=True,
+        input_field_placeholder="O'zingizni javobingizni yozishingiz ham mumkin!"
     )
-    return kb
 
 def goals():
-    keyboards = [
-        [
-            KeyboardButton(text="Career growth / increase income")
-        ],
-        [
-            KeyboardButton(text="Learn practical AI skills")
-        ],
-        [
-            KeyboardButton(text="Help with studies")
-        ],
-        [
-            KeyboardButton(text="Start freelancing")
-        ],
-        [
-            KeyboardButton(text="Build AI projects")
-        ],
+    keyboard = [
+        [KeyboardButton(text="💰 Daromadni oshirish / yangi kasb topish")],
+        [KeyboardButton(text="🚀 IT yoki AI sohasiga kirish")],
+        [KeyboardButton(text="📈 Hozirgi bilimimni kuchaytirish")],
+        [KeyboardButton(text="🤖 AI loyihalar yaratishni o‘rganish")],
+        [KeyboardButton(text="🌍 Freelance orqali ishlash")],
+        [KeyboardButton(text="🎓 O‘qishimga yordam berish")],
+        [KeyboardButton(text="📊 Data / ML yo‘nalishida rivojlanish")],
 
     ]
-    kb = ReplyKeyboardMarkup(
-        keyboard=keyboards,
+
+    return ReplyKeyboardMarkup(
+        keyboard=keyboard,
         resize_keyboard=True,
-        input_field_placeholder="Tugmadan foydalaning!"
+        one_time_keyboard=True,
+        input_field_placeholder="O'zingizni javobingizni yozishingiz ham mumkin!"
     )
-    return kb
 
 def seriousness_level():
-    keyboards = [
-        [
-            KeyboardButton(text="🔥 Ready to join this month")
-        ],
-        [
-            KeyboardButton(text="📅 Maybe next month")
-        ],
-        [
-            KeyboardButton(text="🤔 Just exploring for now")
-        ],
-
+    keyboard = [
+        [KeyboardButton(text="🔥 Shu oy boshlashga tayyorman")],
+        [KeyboardButton(text="⚡ 1 oy ichida boshlamoqchiman")],
+        [KeyboardButton(text="📅 Yaqin oylarda rejalashtiryapman")],
+        [KeyboardButton(text="🤔 Hozircha ma'lumot yig‘ayapman")],
+        [KeyboardButton(text="👀 Shunchaki ko‘rib chiqyapman")],
     ]
-    kb = ReplyKeyboardMarkup(
-        keyboard=keyboards,
+
+    return ReplyKeyboardMarkup(
+        keyboard=keyboard,
         resize_keyboard=True,
-        input_field_placeholder="Tugmadan foydalaning!"
+        one_time_keyboard=True,
+        input_field_placeholder="Boshlash vaqtini tanlang 👇"
     )
-    return kb
+
 
 def payment():
-    keyboards = [
-        [
-            KeyboardButton(text="1 000 000 dan oshiq to'lashga ham tayyorman")
-        ],
-        [
-            KeyboardButton(text="500 000 dan 1 000 000 gacha to'lay olaman")
-        ],
-        [
-            KeyboardButton(text="500 000 dan arzon bo'lsa to'lay olaman")
-        ],
-        [
-            KeyboardButton(text="Kursni o'tilishiga bog'liq")
-        ],
-        [
-            KeyboardButton(text="Manga tekin kurslar kerak edi")
-        ],
-
+    keyboard = [
+        [KeyboardButton(text="💎 1 000 000 so‘mdan yuqori sarmoya qila olaman")],
+        [KeyboardButton(text="💰 700 000 – 1 000 000 so‘m oralig‘ida")],
+        [KeyboardButton(text="📘 400 000 – 700 000 so‘m oralig‘ida")],
+        [KeyboardButton(text="🤔 Narx va sharoitga qarab qaror qilaman")],
+        [KeyboardButton(text="🎁 Hozircha bepul variantlarni ko‘rmoqchiman")],
     ]
-    kb = ReplyKeyboardMarkup(
-        keyboard=keyboards,
+
+    return ReplyKeyboardMarkup(
+        keyboard=keyboard,
         resize_keyboard=True,
-        input_field_placeholder="Tugmadan foydalaning!"
+        one_time_keyboard=True,
+        input_field_placeholder="Byudjetni tanlang 👇"
     )
-    return kb
 
 def confirm_kb():
     keyboards = [

@@ -8,6 +8,7 @@ from utils.db.database import User, session
 
 register_router = Router()
 
+
 @register_router.message(Command('register'))
 async def register_handler(message: Message, state: FSMContext):
     await message.answer("To'liq ismingizni kiriting:")
@@ -31,31 +32,42 @@ async def phone_handler(message: Message, state: FSMContext):
 @register_router.message(RegisterState.age)
 async def age_handler(message: Message, state: FSMContext):
     await state.update_data(age = message.text)
-    await message.answer("Sizga quyidagilardan qaysi biri ko'proq mos keladi?", reply_markup=occupation())
+    await message.answer(
+        "📊 Hozirda qaysi yo‘nalishda faoliyat yuritasiz?\n\n"
+        "Bu ma’lumot bizga siz uchun mos tavsiyalar berishga yordam beradi.\n",
+        reply_markup=occupation()
+    )
     await state.set_state(RegisterState.occupation)
 
 @register_router.message(RegisterState.occupation)
 async def occupation_handler(message: Message, state: FSMContext):
     await state.update_data(occupation = message.text)
-    await message.answer("AI va dasturlashdagi hozirgi darajangiz qanday?", reply_markup=experience_level())
+    await message.answer(
+        "🚀 AI va dasturlashda qaysi bosqichdasiz?\n\n"
+        "Shunga qarab sizga mos o‘quv yo‘l xaritasini tavsiya qilamiz 👇",
+        reply_markup=experience_level()
+    )
     await state.set_state(RegisterState.experience_level)
 
 @register_router.message(RegisterState.experience_level)
 async def experience_level_handler(message: Message, state: FSMContext):
     await state.update_data(experience_level = message.text)
-    await message.answer("Kursga qo'shilishdan asosiy maqsadingiz nima?", reply_markup=goals())
+    await message.answer("🎯 Kursga qo'shilishdan asosiy maqsadingiz nima?",
+                         reply_markup=goals())
     await state.set_state(RegisterState.goal)
 
 @register_router.message(RegisterState.goal)
 async def goal_handler(message: Message, state: FSMContext):
     await state.update_data(goal = message.text)
-    await message.answer("Kursimizga qo'shilishni qanchalik xohlaysiz?", reply_markup=seriousness_level())
+    await message.answer("🔥 Kursga qo‘shilish bo‘yicha qaroringiz qanchalik jiddiy?",
+                         reply_markup=seriousness_level())
     await state.set_state(RegisterState.seriousness_level)
 
 @register_router.message(RegisterState.seriousness_level)
 async def seriousness_handler(message: Message, state: FSMContext):
     await state.update_data(seriousness_level = message.text)
-    await message.answer("Kursimizga qancha sarmoya ajrata olasiz?", reply_markup=payment())
+    await message.answer("💰 Ta'limga qancha miqdorda sarmoya ajratishni rejalashtiryapsiz?",
+                         reply_markup=payment())
     await state.set_state(RegisterState.payment)
 
 @register_router.message(RegisterState.payment)
