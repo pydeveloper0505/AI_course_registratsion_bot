@@ -106,6 +106,8 @@ async def confirm_handler(message: Message, state: FSMContext):
         session.close()
         await message.answer("Muvaffaqiyatli ro'yxatdan o'tdingiz!\n"
                              "Botimizdan foydalanishga xush kelibsiz!", reply_markup=ReplyKeyboardRemove())
+    else:
+        await message.answer("Iltimos faqat tugmalardan foydalaning!", reply_markup=confirm_kb())
 
 
 
